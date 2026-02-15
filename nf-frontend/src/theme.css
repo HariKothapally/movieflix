@@ -1,0 +1,397 @@
+/* ============================================
+   UNIFIED DESIGN SYSTEM - THEME VARIABLES
+   ============================================ */
+
+:root {
+  /* Primary Colors */
+  --primary-color: #2c3e50;
+  --primary-light: #34495e;
+  --primary-dark: #1a1a1a;
+  --primary-accent: #3498db;
+  --primary-accent-light: rgba(52, 152, 219, 0.3);
+
+  /* Secondary Colors */
+  --success-color: #4CAF50;
+  --success-dark: #45a049;
+  --danger-color: #f44336;
+  --danger-dark: #da190b;
+  --warning-color: #2196F3;
+  --warning-dark: #0b7dda;
+
+  /* Neutral Colors */
+  --background-color: #f5f5f5;
+  --background-light: #f8f9fa;
+  --surface-color: #ffffff;
+  --border-color: #e0e0e0;
+  --border-light: #bdc3c7;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+
+  /* Accent Colors */
+  --hover-color: #e8f1f7;
+  --hover-light: #e8f4f8;
+  --focus-shadow: 0 0 8px rgba(52, 152, 219, 0.4);
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  --header-gradient: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+  --table-header-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 28px;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 15px;
+  --space-xl: 20px;
+  --space-2xl: 30px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+
+  /* Z-Index Scale */
+  --z-dropdown: 100;
+  --z-modal: 1000;
+  --z-tooltip: 1100;
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--background-color);
+}
+
+/* ============================================
+   BUTTON STYLES (REUSABLE)
+   ============================================ */
+
+.btn {
+  padding: var(--space-sm) var(--space-lg);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+}
+
+.btn-primary {
+  background-color: var(--primary-accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #2980b9;
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: var(--success-dark);
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: var(--danger-dark);
+}
+
+.btn-warning {
+  background-color: var(--warning-color);
+  color: white;
+}
+
+.btn-warning:hover {
+  background-color: var(--warning-dark);
+}
+
+/* ============================================
+   INPUT STYLES (REUSABLE)
+   ============================================ */
+
+.input-field {
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  transition: border-color var(--transition-fast);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  box-shadow: var(--focus-shadow);
+}
+
+/* ============================================
+   TABLE STYLES (REUSABLE)
+   ============================================ */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface-color);
+  box-shadow: var(--box-shadow);
+}
+
+.table thead {
+  background: var(--table-header-gradient);
+}
+
+.table th {
+  padding: var(--space-lg) var(--space-md);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  color: white;
+  font-size: var(--font-size-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--primary-light);
+}
+
+.table tbody tr:nth-child(odd) {
+  background-color: var(--background-light);
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: var(--surface-color);
+}
+
+.table tbody tr:hover {
+  background-color: var(--hover-light);
+  cursor: pointer;
+}
+
+.table td {
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* ============================================
+   CARD STYLES (REUSABLE)
+   ============================================ */
+
+.card {
+  background-color: var(--surface-color);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary-accent);
+  padding: var(--space-xl);
+  box-shadow: var(--box-shadow);
+}
+
+.card-header {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-lg);
+  font-size: var(--font-size-md);
+}
+
+/* ============================================
+   FILTER STYLES (REUSABLE)
+   ============================================ */
+
+.filter-section {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary-accent);
+  padding: var(--space-lg);
+}
+
+.filter-label {
+  display: inline-block;
+  margin-right: var(--space-xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.checkbox-input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--primary-accent);
+}
+
+.checkbox-label {
+  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  user-select: none;
+  font-size: var(--font-size-base);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.checkbox-label:hover {
+  background-color: var(--hover-color);
+}
+
+/* ============================================
+   MODAL STYLES (REUSABLE)
+   ============================================ */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: var(--z-modal);
+}
+
+.modal {
+  background-color: var(--surface-color);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-xl);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 0;
+}
+
+.modal-close-btn:hover {
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: var(--space-xl);
+}
+
+.modal-footer {
+  padding: var(--space-xl);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-lg);
+}
+
+/* ============================================
+   ERROR/SUCCESS MESSAGES (REUSABLE)
+   ============================================ */
+
+.message {
+  padding: var(--space-lg);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+}
+
+.message-error {
+  background-color: #ffe6e6;
+  color: var(--danger-color);
+  border-left: 4px solid var(--danger-color);
+}
+
+.message-success {
+  background-color: #e6f7e6;
+  color: var(--success-color);
+  border-left: 4px solid var(--success-color);
+}
+
+.message-warning {
+  background-color: #fff3e0;
+  color: #ff9800;
+  border-left: 4px solid #ff9800;
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-2xl: 24px;
+    --font-size-xl: 16px;
+    --space-xl: 15px;
+    --space-2xl: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --font-size-2xl: 20px;
+    --font-size-xl: 14px;
+    --space-lg: 12px;
+    --space-xl: 10px;
+    --space-2xl: 15px;
+  }
+
+  .btn {
+    padding: var(--space-sm) var(--space-md);
+  }
+}

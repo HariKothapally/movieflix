@@ -1,0 +1,14 @@
+# Typescript builds
+dist/
+
+# Dependency directories
+node_modules/
+
+# dotenv environment variables file
+.env
+.env.test
+
+# Optional editor directories
+.vscode/
+.idea/
+.vs/
